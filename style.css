@@ -708,3 +708,68 @@ body {
 .week-wrap { padding: 0 16px; }
 .play-section { text-align: left; margin: 20px 0; }
 .play-section h3 { font-size: 15px; margin-bottom: 10px; }
+
+/* ========== 自测页 ========== */
+.nav-bar { gap: 8px; }
+.header .date { margin-bottom: 10px; } /* 给右上角按钮留出高度，避免压到标题 */
+.self-test-link {
+  pointer-events: all;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.self-test-page h1 { margin-bottom: 8px; }
+.self-test-warning { margin: 0; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
+.self-test-group { font-size: 17px; margin: 24px 0 10px; }
+.self-test-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.self-test-item h3 { font-size: 16px; margin-bottom: 8px; }
+.self-test-item ol { padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.self-test-fields { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 12px; }
+.self-test-field { width: 100%; }
+.self-test-number { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.self-test-number input {
+  width: 76px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+.self-test-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.self-test-options button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.self-test-options button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.self-test-result { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.self-test-result:empty { display: none; }
+.self-test-footer { margin-top: 20px; text-align: center; font-size: 14px; }
+.self-test-footer .complete-btn { width: 100%; margin: 12px 0; }
+.self-test-footer textarea {
+  width: 100%;
+  height: 160px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 16px;
+}

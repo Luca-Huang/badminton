@@ -3,6 +3,7 @@ import { PLAY_WARMUP, PLAY_COOLDOWN } from './program.js';
 import { DAY_TYPES, buildWeekSchedule, isTrainingType } from './schedule.js';
 import { normalizeExerciseText } from './exercise-text.js';
 import { getVideoSlots, getPrimaryVideoSlot, hasVideoContent } from './video-presenter.js';
+import { SELF_TESTS, interpret, countDone, findPrevious, exportText } from './self-test.js';
 
 // ── 状态 ────────────────────────────────────────────────
 const STORAGE_KEY = 'badminton-pwa-v1';
@@ -66,6 +67,13 @@ function renderWeekStrip() {
   }).join('')}</div>`;
 }
 
+function renderNavBar() {
+  return `<div class="nav-bar">
+    <button class="self-test-link" id="btn-self-test">📏 自测</button>
+    <div class="settings-icon" id="btn-settings">⚙️</div>
+  </div>`;
+}
+
 function renderOffDay() {
   const { kind, nextTrainingDay: next } = currentPlan;
   const isPlay = kind === 'play';
@@ -81,7 +89,7 @@ function renderOffDay() {
        <h2>今天完全休息</h2>
        <p>肌肉在恢复中变强。想动的话散步就好。</p>`;
   return `
-    <div class="nav-bar"><div class="settings-icon" id="btn-settings">⚙️</div></div>
+    ${renderNavBar()}
     <div class="header" style="border:none">
       <div class="date">${formatDate(currentPlan.date)} · ${currentPlan.phaseLabel}</div>
       <div class="theme">${currentPlan.dayLabel}</div>
@@ -105,7 +113,7 @@ function renderTrainingDay() {
   ).join('');
 
   return `
-    <div class="nav-bar"><div class="settings-icon" id="btn-settings">⚙️</div></div>
+    ${renderNavBar()}
     <div class="header">
       <div class="date">${formatDate(currentPlan.date)} &nbsp;🔥 ${getStreak()}天连续</div>
       <div class="theme">${currentPlan.dayLabel} · ${currentPlan.theme}</div>
@@ -332,6 +340,7 @@ function showCard(idx) {
 function attachEvents() {
   bindVideoState();
   document.getElementById('btn-settings')?.addEventListener('click', renderSettings);
+  document.getElementById('btn-self-test')?.addEventListener('click', renderSelfTest);
 
   document.getElementById('btn-play-done')?.addEventListener('click', () => {
     markComplete(today());
@@ -568,6 +577,110 @@ function showCompleteOverlay() {
     <button id="btn-close-overlay">关闭</button>`;
   document.body.appendChild(overlay);
   document.getElementById('btn-close-overlay').addEventListener('click', () => overlay.remove());
+}
+
+// ── 自测页 ───────────────────────────────────────────────
+function renderSelfTest() {
+  stopTimer();
+  stopInterval(false);
+  const day = dateKey(today());
+  const records = loadData().selfTests || {};
+  const record = records[day] || {};
+  const groups = [...new Set(SELF_TESTS.map(t => t.group))];
+
+  document.getElementById('app').innerHTML = `
+    <div class="settings-page self-test-page">
+      <button class="back-btn" id="btn-back">← 返回训练</button>
+      <h1>📏 身体自测</h1>
+      <p class="card-intro">约 10 分钟，最好在热身前做，带一把软尺。填了就自动保存，不用一次做完。</p>
+      <div class="reason-box self-test-warning">
+        <div class="reason-text">一侧小腿突然肿胀、疼痛或发热，不要自测，尽快就医。</div>
+      </div>
+      ${groups.map(g => `
+        <h2 class="self-test-group">${g}</h2>
+        ${SELF_TESTS.filter(t => t.group === g).map(t => renderSelfTestItem(t, record[t.id], findPrevious(records, day, t))).join('')}`).join('')}
+      <div class="self-test-footer">
+        <div id="self-test-progress">${selfTestProgress(record)}</div>
+        <button class="complete-btn" id="btn-copy-tests">复制全部记录</button>
+        <textarea id="self-test-export" readonly hidden aria-label="自测记录"></textarea>
+        <div class="settings-hint">记录只存在这台设备的浏览器里，清除网站数据会一起删掉。结果只作参考，不能代替医生诊断。</div>
+      </div>
+    </div>`;
+  window.scrollTo({ top: 0 });
+
+  document.getElementById('btn-back').addEventListener('click', render);
+  document.querySelectorAll('[data-test-input]').forEach(input => {
+    input.addEventListener('input', () => saveSelfTest(input.dataset.testInput, input.dataset.field, input.value));
+  });
+  document.querySelectorAll('[data-test-option]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const { testOption: id, field, value } = btn.dataset;
+      const selected = btn.getAttribute('aria-pressed') !== 'true'; // 再点一次取消
+      document.querySelectorAll(`[data-test-option="${id}"][data-field="${field}"]`).forEach(el => {
+        el.setAttribute('aria-pressed', String(el === btn && selected));
+      });
+      saveSelfTest(id, field, selected ? value : '');
+    });
+  });
+  document.getElementById('btn-copy-tests').addEventListener('click', copySelfTests);
+}
+
+function selfTestProgress(record) {
+  return `今天已记录 ${countDone(record)} / ${SELF_TESTS.length} 项`;
+}
+
+function renderSelfTestItem(test, values = {}, previous) {
+  const fields = test.fields.map(f => f.options
+    ? `<div class="self-test-field">
+        ${f.label ? `<div class="reason-title">${f.label}</div>` : ''}
+        <div class="self-test-options" role="group" aria-label="${f.label || test.title}">
+          ${f.options.map(([value, label]) =>
+            `<button data-test-option="${test.id}" data-field="${f.key}" data-value="${value}" aria-pressed="${values[f.key] === value}">${label}</button>`).join('')}
+        </div>
+      </div>`
+    : `<label class="self-test-number">${f.label}
+        <input type="number" inputmode="decimal" step="0.1" min="0" data-test-input="${test.id}" data-field="${f.key}" value="${Number(values[f.key]) || ''}">
+        ${f.unit}</label>`).join('');
+  return `
+    <section class="self-test-item">
+      <h3>${test.title}</h3>
+      <ol>${test.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <div class="self-test-fields">${fields}</div>
+      <div class="self-test-result" id="self-test-result-${test.id}" aria-live="polite">${interpret(test.id, values)}</div>
+      ${previous ? `<div class="reason-sub">上次（${previous.date}）：${previous.text}</div>` : ''}
+    </section>`;
+}
+
+function saveSelfTest(id, field, value) {
+  const day = dateKey(today());
+  const data = loadData();
+  data.selfTests = data.selfTests || {};
+  const record = data.selfTests[day] = data.selfTests[day] || {};
+  record[id] = { ...record[id], [field]: value };
+  saveData(data);
+  document.getElementById(`self-test-result-${id}`).textContent = interpret(id, record[id]);
+  document.getElementById('self-test-progress').textContent = selfTestProgress(record);
+}
+
+async function copySelfTests() {
+  const btn = document.getElementById('btn-copy-tests');
+  const text = exportText(loadData().selfTests);
+  let label = '还没有记录';
+  if (text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      label = '✓ 已复制';
+    } catch {
+      // 浏览器不允许写剪贴板时，显示文字让用户手动复制
+      const box = document.getElementById('self-test-export');
+      box.hidden = false;
+      box.value = text;
+      box.select();
+      label = '请长按下方文字复制';
+    }
+  }
+  btn.textContent = label;
+  setTimeout(() => { btn.textContent = '复制全部记录'; }, 2000);
 }
 
 // ── 设置页 ───────────────────────────────────────────────

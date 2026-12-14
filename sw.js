@@ -1,5 +1,5 @@
 // Service Worker - 羽毛球体能训练 PWA
-const CACHE_NAME = 'badminton-v4';
+const CACHE_NAME = 'badminton-v5';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const SHELL_FILES = [
   './program.js',
   './schedule.js',
   './planner.js',
+  './self-test.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
