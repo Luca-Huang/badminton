@@ -642,12 +642,69 @@ body {
 }
 .cal-day.today.completed { border: none; }
 
-/* ========== BADMINTON ========== */
-.badminton-header {
-  background: linear-gradient(135deg, var(--bg) 0%, #064e3b 100%);
-  border-bottom: 1px solid var(--primary);
-}
-.badminton-header .theme {
-  color: #34d399;
-}
+/* ========== A/B 日方案（2026-12-13） ========== */
+.card-counter { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+.card-header .equipment { font-size: 12px; color: var(--primary); margin-top: 4px; }
+.card-intro { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
+.simple-card-header { cursor: default; align-items: flex-start; }
+.step-row.no-video .step-info { margin-bottom: 0; }
+.video-note { margin: -4px 16px 10px; font-size: 12px; color: var(--text-secondary); }
+.reason-box.superset { border-color: rgba(5,150,105,0.5); background: rgba(5,150,105,0.08); }
+.reason-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.timer-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
 
+.interval-box {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.interval-box .timer-display { font-size: 64px; margin: 6px 0; }
+.interval-phase { font-size: 18px; font-weight: 700; }
+.interval-phase.phase-work { color: var(--danger); }
+.interval-phase.phase-easy { color: var(--primary); }
+.interval-phase.phase-done { color: var(--success); }
+.interval-sub { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
+.timer-controls.row { flex-direction: row; justify-content: center; }
+
+.week-strip { display: flex; gap: 4px; margin-top: 10px; }
+.week-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.week-day b { font-size: 12px; color: var(--text); }
+.week-day.today { outline: 1px solid var(--primary); }
+.week-day.kind-A b { color: #60a5fa; }
+.week-day.kind-B b { color: #22d3ee; }
+.week-day.kind-recovery b { color: #fbbf24; }
+.week-day.kind-play b { color: #a78bfa; }
+.week-day.kind-rest b { color: var(--text-secondary); }
+
+.rest-day .complete-btn { width: auto; min-width: 200px; margin: 12px auto; }
+
+.play-days { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 4px; }
+.play-day {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.play-day input { display: none; }
+.play-day.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.settings-hint { font-size: 12px; color: var(--text-secondary); margin: 6px 0 4px; line-height: 1.5; }
+.cal-day small { display: block; font-size: 9px; color: var(--text-secondary); line-height: 1; }
+.cal-day { flex-direction: column; gap: 1px; }
+.settings-section .play-days, .settings-section .settings-hint, .settings-section #schedule-preview { padding-left: 16px; padding-right: 16px; }
+#schedule-preview { padding-bottom: 12px; }
+.week-wrap { padding: 0 16px; }
+.play-section { text-align: left; margin: 20px 0; }
+.play-section h3 { font-size: 15px; margin-bottom: 10px; }

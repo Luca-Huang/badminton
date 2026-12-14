@@ -1,14 +1,14 @@
 // Service Worker - 羽毛球体能训练 PWA
-const CACHE_NAME = 'badminton-v3';
+const CACHE_NAME = 'badminton-v4';
 const SHELL_FILES = [
   './',
   './index.html',
   './style.css',
   './app.js',
-  './exercises.js',
   './exercise-text.js',
   './video-presenter.js',
-  './data/exercises.mw.js',
+  './program.js',
+  './schedule.js',
   './planner.js',
   './manifest.json',
   './icons/icon-192.png',
@@ -73,7 +73,7 @@ self.addEventListener('push', event => {
   const data = event.data ? event.data.json() : {};
   const title = data.title || '羽毛球训练提醒';
   const options = {
-    body: data.body || '今天是训练日，30分钟专项体能训练等你！💪',
+    body: data.body || '今天的羽毛球体能训练已准备好 💪',
     icon: './icons/icon-192.png',
     badge: './icons/icon-192.png',
     vibrate: [200, 100, 200],
