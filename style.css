@@ -773,3 +773,41 @@ body {
   color: var(--text);
   font-size: 16px;
 }
+
+/* ========== 计划总览 / 开始日期 ========== */
+.start-box { margin-top: 10px; padding: 12px; border-radius: var(--radius-sm); background: rgba(5,150,105,0.12); font-size: 14px; text-align: left; }
+.start-actions { display: flex; gap: 8px; margin-top: 10px; }
+.start-actions button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.start-actions button:first-child { background: var(--primary); }
+.overview-page h1 { margin-bottom: 8px; }
+.overview-page .card-intro { margin-bottom: 8px; }
+.overview-tabs { margin-top: 12px; }
+.overview-tabs button { flex: 1; padding: 8px 6px; white-space: nowrap; }
+.overview-tabs.small button { font-size: 13px; }
+.overview-summary { display: flex; justify-content: space-between; align-items: center; min-height: 36px; margin: 14px 0 6px; font-size: 14px; }
+.overview-item { background: var(--bg-card); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.overview-item summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.overview-item summary::-webkit-details-marker { display: none; }
+.overview-item summary .step-duration { flex-shrink: 0; }
+.overview-item .role-chip { margin-bottom: 4px; }
+.overview-body { padding: 0 16px 14px; }
+.overview-body h3 { font-size: 14px; margin: 8px 0; }
+.overview-body .video-box, .overview-body .tips-section { padding-left: 0; padding-right: 0; }
+.settings-section .settings-hint { padding-bottom: 10px; }
+#start-date { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 16px; }
+.settings-icon { padding: 0; color: var(--text); }
+.step-info { gap: 12px; }
+.step-info .step-duration { flex-shrink: 0; max-width: 45%; text-align: right; }
+.overview-body .video-box, .overview-body .video-box .video-frame, .overview-body .video-box video { height: auto; min-height: 0; }
+.overview-body .video-box .video-frame { aspect-ratio: 16 / 9; }
+.overview-body .video-box { margin-bottom: 10px; }

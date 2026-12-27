@@ -3,11 +3,12 @@
 // 1. 打球前一天、后一天不做 A 日
 // 2. 同类训练间隔至少 48 小时
 // 3. 每周至少 1 天完全休息
+// 4. 恢复日最多 1 天，可做可不做，其余空档都休息
 
 export const DAY_TYPES = {
-  A: { label: 'A 日', short: 'A', theme: '下肢力量 + 抗旋核心' },
-  B: { label: 'B 日', short: 'B', theme: '上肢和肩 + 旋转核心' },
-  recovery: { label: '恢复日', short: '恢', theme: '低腹压核心 + 低强度有氧' },
+  A: { label: 'A 日', short: 'A', theme: '下肢 + 臀中肌 + 核心' },
+  B: { label: 'B 日', short: 'B', theme: '上肢 + 核心' },
+  recovery: { label: '恢复日', short: '恢', theme: '在家做 · 可选' },
   play: { label: '打球日', short: '球', theme: '今天打球' },
   rest: { label: '休息日', short: '休', theme: '完全休息' },
 };
@@ -15,9 +16,6 @@ export const DAY_TYPES = {
 // 周一开始排（0=周日）
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const pos = day => WEEK_ORDER.indexOf(day);
-
-// 4 周周期的起点：2026-12-14（周一）为第 1 周
-export const CYCLE_ANCHOR = new Date(2026, 11, 14);
 
 function combinations(list, k) {
   if (k === 0) return [[]];
@@ -81,7 +79,8 @@ export function buildWeekSchedule(playDays = []) {
     const restDay = left.includes(0) ? 0 : left[left.length - 1];
     schedule[restDay] = 'rest';
   }
-  free().forEach(d => { schedule[d] = 'recovery'; });
+  const spare = free();
+  spare.forEach((d, i) => { schedule[d] = i === spare.length - 1 ? 'recovery' : 'rest'; });
   return schedule;
 }
 
@@ -93,14 +92,20 @@ export function isTrainingType(type) {
   return type === 'A' || type === 'B' || type === 'recovery' || type === 'play';
 }
 
-/** 从周期起点算第几周（从 0 起；起点之前按 0） */
-export function weeksSinceAnchor(date) {
+/** 必须练的日子（恢复日可选，不算） */
+export function isRequiredType(type) {
+  return isTrainingType(type) && type !== 'recovery';
+}
+
+/** 从开始日期算第几周（从 0 起；没设开始日期或还没到，都按 0） */
+export function weeksSinceStart(date, startDate) {
+  if (!startDate) return 0;
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const days = Math.round((d - CYCLE_ANCHOR) / 86400000);
+  const days = Math.round((d - startDate) / 86400000);
   return days < 0 ? 0 : Math.floor(days / 7);
 }
 
 /** 4 周周期中的第几周：0、1、2 递增，3 降载 */
-export function getCyclePhase(date) {
-  return weeksSinceAnchor(date) % 4;
+export function getCyclePhase(date, startDate) {
+  return weeksSinceStart(date, startDate) % 4;
 }

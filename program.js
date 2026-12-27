@@ -11,9 +11,9 @@ export const MOVES = {
   bulgarianSplitSquat: {
     id: 'bulgarian-split-squat',
     name: '保加利亚分腿蹲',
-    equipment: '训练凳 + 双手哑铃',
+    equipment: '训练凳，徒手或左手拿哑铃',
     why: '对应网前大跨步的蹬回和刹车',
-    reps: '6–8 次/侧', rest: 90, sides: 2,
+    reps: '8–10 次/侧', rest: 90, sides: 2,
     tips: ['后脚脚背搭在凳上，前脚离凳约一大步', '下放 3 秒，前膝对准脚尖', '用前脚全脚掌蹬起，躯干略前倾'],
     mistakes: ['前膝内扣', '后腿用力代替前腿', '下放太快、底部弹起'],
     ...mwVideo('Dumbbells-dumbbell-bulgarian-split-squat'),
@@ -21,9 +21,9 @@ export const MOVES = {
   stepUp: {
     id: 'step-up',
     name: '哑铃登阶',
-    equipment: '训练凳（平放锁紧）+ 哑铃',
+    equipment: '训练凳（平放锁紧），徒手或左手拿哑铃',
     why: '单腿蹬伸，替代分腿蹲',
-    reps: '8 次/侧', rest: 90, sides: 2,
+    reps: '8–10 次/侧', rest: 90, sides: 2,
     tips: ['整只脚踩上凳面，用上面那条腿发力站起', '下凳时慢慢放，不要跳下', '凳子先确认锁紧、不晃'],
     mistakes: ['后脚蹬地借力', '上凳时膝盖内扣'],
     ...mwVideo('Kettlebells-kettlebell-step-up'),
@@ -31,30 +31,40 @@ export const MOVES = {
   singleLegRdl: {
     id: 'single-leg-rdl',
     name: '单腿罗马尼亚硬拉',
-    equipment: '对侧手持哑铃',
+    equipment: '左手拿哑铃，两边都用左手',
     why: '练臀和腘绳肌，护膝、防大腿后侧拉伸',
-    reps: '8 次/侧', rest: 90, sides: 2,
+    reps: '8–10 次/侧', rest: 90, sides: 2,
     tips: ['支撑腿微屈，髋往后推，背保持平', '哑铃沿小腿下放到感到大腿后侧拉紧', '站起时夹臀，骨盆不要翻转'],
     mistakes: ['弯腰代替屈髋', '抬起腿那侧的髋外翻'],
     videoNote: '视频是地雷管版本，这里改用哑铃，动作要领相同',
     ...mwVideo('Barbell-landmine-single-leg-romanian-deadlift'),
   },
-  lateralLunge: {
-    id: 'goblet-lateral-lunge',
-    name: '高脚杯侧弓步',
-    equipment: '胸前抱一只哑铃',
-    why: '对应侧向移动的刹车和蹬回',
-    reps: '6 次/侧', rest: 90, sides: 2,
-    tips: ['向侧边跨一大步，坐向跨出那条腿', '另一条腿伸直，两脚脚尖朝前', '用跨出腿用力蹬回原位'],
-    mistakes: ['膝盖超过脚尖太多并内扣', '弯腰低头'],
-    ...mwVideo('Dumbbells-dumbbell-goblet-lateral-lunge'),
+  singleLegBridge: {
+    id: 'single-leg-glute-bridge',
+    name: '单腿臀桥',
+    equipment: '垫子',
+    why: '练臀大肌，同时要臀中肌稳住骨盆，膝盖压力小',
+    reps: '8–10 次/侧', rest: 60, sides: 2,
+    tips: ['仰卧屈膝，一条腿抬起，先收下腹再抬髋', '用支撑腿脚跟发力，顶端停 2 秒', '两侧骨盆始终一样高'],
+    mistakes: ['腰拱起代替抬髋', '抬起那侧的骨盆往下掉'],
+    ...mwVideo('Bodyweight-single-leg-glute-bridge'),
   },
+  sideLyingAbduction: {
+    id: 'side-lying-hip-abduction',
+    name: '侧卧抬腿',
+    equipment: '垫子',
+    why: '专门练臀中肌，单腿支撑时稳住骨盆，减少膝盖内扣',
+    reps: '8–10 次/侧', rest: 45, sides: 2,
+    tips: ['侧卧，下腿弯曲，上腿伸直并稍微往后', '脚尖朝前或略朝下，脚跟带着往上抬约 30–40 度', '顶端停 2–3 秒，再用 3 秒放下', '发力感在臀部外侧偏上，不在大腿前面'],
+    mistakes: ['身体往后倒', '腿往前跑，变成大腿前侧发力', '抬太高，用腰代偿'],
+  },
+  // 目前不安排，保留备用
   pallofPress: {
     id: 'cable-pallof-press',
     name: 'Pallof 抗旋推',
     equipment: 'G4 缆绳调到胸口高，或弹力带',
-    why: '躯干抗扭转，挥拍和变向时下半身稳',
-    reps: '10 次/侧', rest: 45, sides: 2,
+    why: '躯干抗扭转，挥拍时下半身稳；脚不动，不扭膝',
+    reps: '8–10 次/侧', rest: 45, sides: 2,
     tips: ['侧对器械站，双手握把贴胸', '呼气推直，停 2 秒，身体不被拉转', '离器械远一点阻力更大'],
     mistakes: ['推出时身体跟着转', '憋气'],
     ...mwVideo('Cables-cable-pallof-press'),
@@ -70,6 +80,7 @@ export const MOVES = {
     ...mwVideo('bodyweight-side-plank-up-down'),
     videoNote: '视频是侧桥上下版本，这里静止保持即可',
   },
+  // 目前不安排，保留备用
   copenhagenPlank: {
     id: 'copenhagen-plank-short',
     name: '哥本哈根侧桥（短杠杆）',
@@ -79,6 +90,7 @@ export const MOVES = {
     tips: ['上面那条腿的膝盖内侧搭在凳上，下面那条腿悬空或轻点地', '肘撑地，把髋抬到一条直线', '大腿根有不适立即停，退回普通侧桥'],
     mistakes: ['把小腿或脚踝搭凳（那是长杠杆，太难）', '臀部下沉'],
   },
+  // 目前不安排，保留备用
   dumbbellRow: {
     id: 'one-arm-dumbbell-row',
     name: '单臂哑铃划船',
@@ -90,41 +102,34 @@ export const MOVES = {
     ...mwVideo('Dumbbells-dumbbell-row-unilateral'),
   },
   latPulldown: {
-    id: 'g4-lat-pulldown',
-    name: 'G4 高位下拉',
-    equipment: 'G4 高滑轮 + 长杆',
-    why: '练背阔肌，替代单臂划船',
-    reps: '10 次', rest: 75, sides: 1,
-    tips: ['握距略宽于肩，胸口微挺', '先沉肩，再把杆拉到锁骨', '慢慢放回，手臂伸直'],
-    mistakes: ['后仰太多借力', '拉到颈后'],
+    id: 'g4-single-arm-pulldown',
+    name: '单臂高位下拉',
+    equipment: 'G4 高滑轮 + 单把手',
+    why: '练背阔肌，平衡挥拍时的推向发力',
+    reps: '8–10 次/侧', rest: 75, sides: 2,
+    tips: ['坐稳，一只手握单把手，另一只手放在大腿上', '手腕保持直，不往后弯', '先沉肩，再把肘拉向身体侧面', '慢慢放回，手臂伸直'],
+    mistakes: ['身体歪向一侧或后仰借力', '耸肩'],
+    ...mwVideo('machine-pulldown'),
+    videoNote: '视频是双手版本，这里换单把手、一次练一边',
   },
-  kneelingPress: {
-    id: 'half-kneeling-press',
-    name: '半跪单臂哑铃推举',
-    equipment: '垫子 + 哑铃',
+  seatedPress: {
+    id: 'seated-single-arm-press-left',
+    name: '坐姿单臂哑铃推举（只练左手）',
+    equipment: '训练凳（靠背调直）+ 哑铃',
     why: '过顶稳定，对应高远球和杀球的上举位置',
-    reps: '8 次/侧', rest: 75, sides: 2,
-    tips: ['推举手同侧的膝跪地，臀部夹紧', '推起时肋骨下沉，不塌腰', '推到手臂贴近耳朵'],
+    reps: '8–10 次，只练左手', rest: 75, sides: 1,
+    tips: ['背贴靠背，两脚踩实', '推起时呼气，肋骨下沉，不塌腰', '推到手臂贴近耳朵，再慢慢放下'],
     mistakes: ['腰往前顶', '身体歪向一侧'],
-    ...mwVideo('Dumbbells-dumbbell-half-kneeling-single-arm-overhead-press'),
   },
-  machinePress: {
-    id: 'lf-shoulder-press',
-    name: '器械肩推（Life Fitness）',
-    equipment: '三合一推举器，调到肩推',
-    why: '过顶推，替代半跪推举',
-    reps: '10 次', rest: 75, sides: 1,
-    tips: ['座椅调到握把与肩同高', '背贴靠垫，呼气推起', '下放到握把接近肩高即可'],
-    mistakes: ['腰离开靠垫', '耸肩'],
-  },
+  // 目前不安排，保留备用
   woodChop: {
     id: 'cable-wood-chopper',
     name: 'G4 高位绳索砍木（高到低）',
     equipment: 'G4 高滑轮 + 单手把手',
     why: '直接对应杀球时躯干的鞭打发力',
-    reps: '8 次/侧', rest: 45, sides: 2,
-    tips: ['侧对器械，双手从高处斜向拉到对侧髋外', '后脚跟着转，由髋带动', '快起慢回，呼气发力'],
-    mistakes: ['只用手臂拉', '腰椎扭转代替髋转'],
+    reps: '8–10 次/侧', rest: 45, sides: 2,
+    tips: ['侧对器械，双手从高处斜向拉到对侧髋外', '后脚跟抬起跟着转，膝盖和脚尖始终同方向', '先用小幅度、慢速度，呼气发力'],
+    mistakes: ['只用手臂拉', '脚踩死不动，扭到膝盖', '腰椎扭转代替髋转'],
     ...mwVideo('Cables-cable-wood-chopper'),
   },
   deadBug: {
@@ -132,7 +137,7 @@ export const MOVES = {
     name: '死虫',
     equipment: '垫子',
     why: '低腹压的抗伸展，稳住躯干',
-    reps: '8 次/侧', rest: 45, sides: 2,
+    reps: '8–10 次/侧', rest: 45, sides: 2,
     tips: ['仰卧，腰贴地，手脚抬起', '对侧手脚慢慢伸远，同时呼气', '腰一离地就缩小幅度'],
     mistakes: ['腰拱起离地', '动作太快、憋气'],
     ...mwVideo('Bodyweight-dead-bug'),
@@ -141,58 +146,80 @@ export const MOVES = {
 
 // 组间穿插的小动作（不额外占时间）
 const SUPERSETS = {
-  calfRaise: { name: '单腿提踵（手持哑铃）', reps: '12 次/侧', note: '跟腱和小腿，对应跳杀和启动', ...mwVideo('Dumbbells-dumbbell-single-leg-calf-raise') },
-  bandExternalRotation: { name: '弹力带肩外旋（肘贴体侧）', reps: '15 次/侧', note: '肩袖负责杀球后的减速，防肩伤' },
-  forearmRotation: { name: '哑铃前臂旋前/旋后（握一端）', reps: '12 次/侧', note: '前臂和手腕，对应反手和握拍' },
+  calfRaise: { name: '单腿提踵（徒手或左手拿哑铃）', reps: '10 次/侧', note: '跟腱和小腿；另一只手轻扶保持平衡', ...mwVideo('Dumbbells-dumbbell-single-leg-calf-raise') },
 };
 
 // ── 4 周进阶 ─────────────────────────────────────────────
-export const PHASES = [
-  { label: '第 1 周 · 适应', mainSets: 3, coreSets: 3, rounds: 8, cue: '留 3 次余力' },
-  { label: '第 2 周 · 递增', mainSets: 3, coreSets: 3, rounds: 10, cue: '比上周加重量或每组 +2 次' },
-  { label: '第 3 周 · 递增', mainSets: 4, coreSets: 3, rounds: 12, cue: '留 2 次余力' },
-  { label: '第 4 周 · 降载', mainSets: 2, coreSets: 2, rounds: 6, cue: '重量不变，降载；本周做一次自测' },
+// 每组都是 8–10 次。重量按身体反应加，不按周数加（见 NOTES）；cue（加重提示）保留备用
+const CUES = {
+  start: '先用轻重量，每组做完还能再做 3 次',
+  hold: '重量先不变，把动作做稳',
+  add: '每组都能做满 10 次，就加一点重量，从 8 次重新做起',
+  deload: '重量不变，组数减少；本周做一次自测',
+};
+
+// 固定重量的动作：不跟随每周加重，用 note 显示（训练卡和总览都会出现）
+const NOTES = {
+  byResponseLegs: '大腿最低到水平；连续两次练时不痛、第二天不肿不僵，才加 1–2 kg；会痛或第二天肿就退回上一个重量；膝盖打软或卡住就停练',
+  byResponseHinge: '连续两次练时不痛、第二天不肿不僵，才加 1–2 kg；会痛或第二天肿就退回上一个重量；膝盖打软或卡住就停练',
+  lightRight: '右手从最轻的一档开始，第二天不痛再加一档；会痛就停，只练左手',
+  leftOnly: '重量固定，不跟着每周加；只练左手，右手不握、不撑，会痛就停',
+  forearmSupport: '按时间算，不数次数；前臂撑地，手放松不握拳',
+  bridgeHold: '不加重量；能轻松做满 10 次，就在顶端多停 2 秒',
+  bandLater: '先徒手；能轻松做满 10 次，再在膝盖上方加弹力带',
+};
+
+// 第一轮从少的量开始
+const FIRST_CYCLE = [
+  { label: '第 1 周 · 适应', mainSets: 2, coreSets: 2, rounds: 6, cue: CUES.start },
+  { label: '第 2 周 · 递增', mainSets: 3, coreSets: 3, rounds: 8, cue: CUES.hold },
+  { label: '第 3 周 · 递增', mainSets: 3, coreSets: 3, rounds: 10, cue: CUES.add },
+  { label: '第 4 周 · 降载', mainSets: 2, coreSets: 2, rounds: 6, cue: CUES.deload },
 ];
 
-// ── 热身 ────────────────────────────────────────────────
-const FOAM_ROLL_STEP = { name: '泡沫轴：小腿、股四头、臀、胸椎、背阔', duration: '5 分钟' };
+const LATER_CYCLES = [
+  { label: '第 1 周 · 起步', mainSets: 3, coreSets: 3, rounds: 8, cue: CUES.hold },
+  { label: '第 2 周 · 递增', mainSets: 3, coreSets: 3, rounds: 10, cue: CUES.add },
+  { label: '第 3 周 · 递增', mainSets: 4, coreSets: 3, rounds: 12, cue: CUES.add },
+  { label: '第 4 周 · 降载', mainSets: 2, coreSets: 2, rounds: 6, cue: CUES.deload },
+];
 
-function warmupCard(dayType) {
+/** weeksIn 从 0 起 */
+export function phaseFor(weeksIn = 0) {
+  return (weeksIn < 4 ? FIRST_CYCLE : LATER_CYCLES)[weeksIn % 4];
+}
+
+// ── 热身 ────────────────────────────────────────────────
+const FOAM_ROLL_STEP = { name: '泡沫轴：小腿、大腿前侧、臀、上背、背阔（不滚腰）', duration: '每处 30–60 秒' };
+
+function warmupCard() {
   const steps = [
     FOAM_ROLL_STEP,
-    { name: '划船机轻松划', duration: '2 分钟' },
-    { name: '弹力带肩外旋 + 弹力带拉开', duration: '12 次/侧 + 15 次' },
-    { name: '弓步转体', duration: '3 次/侧' },
-    { name: '侧弓步', duration: '5 次/侧' },
-    { name: '小碎步 + 分腿垫步（垫子区）', duration: '各 10 秒 × 2 轮' },
+    { name: '椭圆机轻松踩，手轻扶固定扶手', duration: '2 分钟' },
+    { name: '弹力带肩外旋：带子套在两边前臂上，不用手握', duration: '15 次' },
+    { name: '侧卧胸椎转体', duration: '5 次/侧' },
+    { name: '臀桥，顶端夹臀 2 秒', duration: '10 次', ...mwVideo('Bodyweight-glute-bridge') },
+    { name: '弹力带侧走：带子套在膝盖上方，微蹲，膝盖对准脚尖；没有合适的带子就徒手', duration: '每侧 8 步 × 2 轮' },
   ];
-  if (dayType === 'A') {
-    steps.push({
-      name: '爆发启动：滑冰跳，落地停稳 2 秒',
-      duration: '3 组 × 4 次/侧',
-      ...mwVideo('Cardio-cardio-skater'),
-    });
-  }
   return {
     type: 'steps',
     id: 'warmup',
     icon: '🔥',
-    title: dayType === 'A' ? '泡沫轴 + 热身 + 爆发启动' : '泡沫轴 + 动态热身',
-    minutes: dayType === 'A' ? 13 : 10,
-    intro: '泡沫轴只是放松，动态热身才是把关节和神经调动起来。',
+    title: '泡沫轴 + 动态热身',
+    minutes: 10,
+    intro: '泡沫轴可以在家先滚好；动态热身到健身房再做，不要省。',
     steps,
   };
 }
 
 // ── 打球日 ───────────────────────────────────────────────
 export const PLAY_WARMUP = [
-  { name: '原地高抬腿', duration: '40 秒', videoFront: 'https://blog.ohiohealth.com/wp-content/uploads/2019/05/Outdoor-Workout-Intermediate-High-Knees.mp4' },
+  { name: '原地踏步，手臂自然摆动', duration: '60 秒' },
   { name: '肩部大绕环', duration: '40 秒', videoFront: 'https://azopt.net/wp-content/uploads/2022/04/Arm-Circles.mp4' },
   { name: '站姿腿部前后摆动（支撑腿微屈）', duration: '30 秒/侧', videoFront: 'https://video.wixstatic.com/video/2d30c3_0482cf2d55984b27b82e483c309c7e20/1080p/mp4/file.mp4' },
   { name: '单腿钟面触地（护膝）：支撑腿微屈，另一脚依次轻点前、侧、后', duration: '40 秒/侧' },
   { name: '世界上最伟大的拉伸', duration: '40 秒/侧', ...mwVideo('Bodyweight-bodyweight-thoracic-spine-rotation') },
   { name: '挥拍发力模拟', duration: '40 秒/侧', ...mwVideo('Cables-cable-wood-chopper') },
-  { name: '防守滑步（低重心，脚不交叉）', duration: '40 秒', ...mwVideo('Cardio-cardio-lateral-shuffle') },
 ];
 
 export const PLAY_COOLDOWN = [
@@ -209,6 +236,7 @@ function exerciseCard(slot, move, sets, extra = {}) {
   return { type: 'exercise', slot, ...move, sets, minutes, ...extra };
 }
 
+// 目前不安排，保留备用
 function intervalCard(rounds) {
   return {
     type: 'interval',
@@ -226,7 +254,7 @@ function intervalCard(rounds) {
   };
 }
 
-function steadyCard(minutes, options) {
+function steadyCard(minutes, options, tips = ['椭圆机只用腿发力，手轻扶固定扶手', '跑步机坡度走：坡度 6–10%，不扶扶手', '跑步机上不做冲刺']) {
   return {
     type: 'steady',
     id: 'zone2',
@@ -235,41 +263,48 @@ function steadyCard(minutes, options) {
     why: '能说完整句子的强度，帮助恢复，打底有氧。',
     minutes,
     options,
-    tips: ['能说完整句子，但唱不了歌', '跑步机坡度走：坡度 6–10%，不扶扶手', '跑步机上不做冲刺'],
+    tips: ['能说完整句子，但唱不了歌', ...tips],
+  };
+}
+
+// 目前不安排，保留备用
+function easyRowCard(minutes) {
+  return {
+    ...steadyCard(minutes, '划船机，阻力调低', ['腿不收到最深，小腿垂直前就蹬出', '匀速慢划，不冲刺；膝盖或手腕会痛就停', '也可以换成椭圆机']),
+    id: 'rower-easy',
+    icon: '🚣',
+    title: `划船机轻划 ${minutes} 分钟`,
   };
 }
 
 // ── 每日内容 ────────────────────────────────────────────
 /**
  * @param {'A'|'B'|'recovery'} dayType
- * @param {{ phase: number, weeksIn: number, variant: number, playDays: number[] }} ctx
+ * @param {{ weeksIn: number, variant: number }} ctx
  */
-export function buildSessionCards(dayType, { phase = 0, weeksIn = 0, variant = 0, playDays = [] } = {}) {
-  const p = PHASES[phase] || PHASES[0];
+export function buildSessionCards(dayType, { weeksIn = 0, variant = 0 } = {}) {
+  const p = phaseFor(weeksIn);
   const alt = variant % 2 === 1;
 
   if (dayType === 'A') {
-    // 前 2 周先做普通侧桥，之后换短杠杆哥本哈根
-    const lateral = weeksIn < 2 ? MOVES.sidePlank : MOVES.copenhagenPlank;
     return [
-      warmupCard('A'),
-      exerciseCard('下肢 1', alt ? MOVES.stepUp : MOVES.bulgarianSplitSquat, p.mainSets, { superset: SUPERSETS.calfRaise, cue: p.cue }),
-      exerciseCard('下肢 2', alt ? MOVES.lateralLunge : MOVES.singleLegRdl, p.mainSets, { cue: p.cue }),
-      exerciseCard('核心 1', MOVES.pallofPress, p.coreSets),
-      exerciseCard('核心 2', lateral, p.coreSets, weeksIn < 2
-        ? { note: `第 ${weeksIn + 1} 周先做普通侧桥；大腿根无不适，第 3 周起换短杠杆哥本哈根` }
-        : { note: '大腿根有不适就退回普通侧桥' }),
-      intervalCard(p.rounds),
+      warmupCard(),
+      exerciseCard('下肢 1', alt ? MOVES.stepUp : MOVES.bulgarianSplitSquat, p.mainSets, { note: NOTES.byResponseLegs }),
+      exerciseCard('下肢 2', alt ? MOVES.singleLegBridge : MOVES.singleLegRdl, p.mainSets, { note: alt ? NOTES.bridgeHold : NOTES.byResponseHinge }),
+      exerciseCard('臀中肌', MOVES.sideLyingAbduction, p.coreSets, { note: NOTES.bandLater }),
+      exerciseCard('核心 1', MOVES.deadBug, p.coreSets),
+      exerciseCard('核心 2', MOVES.sidePlank, p.coreSets, { note: NOTES.forearmSupport }),
+      steadyCard(12, '椭圆机，或跑步机坡度走'),
     ];
   }
 
   if (dayType === 'B') {
     return [
-      warmupCard('B'),
-      exerciseCard('上肢 1', alt ? MOVES.latPulldown : MOVES.dumbbellRow, p.mainSets, { superset: SUPERSETS.bandExternalRotation, cue: p.cue }),
-      exerciseCard('上肢 2', alt ? MOVES.machinePress : MOVES.kneelingPress, p.mainSets, { superset: SUPERSETS.forearmRotation, cue: p.cue }),
-      exerciseCard('核心 1', MOVES.woodChop, p.coreSets),
-      exerciseCard('核心 2', MOVES.deadBug, p.coreSets),
+      warmupCard(),
+      exerciseCard('上肢 1', MOVES.latPulldown, p.mainSets, { note: NOTES.lightRight }),
+      exerciseCard('上肢 2', MOVES.seatedPress, p.mainSets, { superset: SUPERSETS.calfRaise, note: NOTES.leftOnly }),
+      exerciseCard('核心 1', MOVES.deadBug, p.coreSets),
+      exerciseCard('核心 2', MOVES.sidePlank, p.coreSets, { note: NOTES.forearmSupport }),
       steadyCard(18, '椭圆机，或跑步机坡度走'),
     ];
   }
@@ -281,33 +316,20 @@ export function buildSessionCards(dayType, { phase = 0, weeksIn = 0, variant = 0
         type: 'steps',
         id: 'pelvic-core',
         icon: '🎯',
-        title: '低腹压核心 15 分钟',
-        minutes: 15,
+        title: '瑜伽垫核心 + 臀中肌 18 分钟',
+        minutes: 18,
         intro: '全程呼吸，不憋气；腹部或大腿根有任何不适就停。',
         steps: [
           { name: '仰卧骨盆后倾 + 呼气', duration: '2 × 10 次，每次停 3–5 秒' },
-          { name: '臀桥（先后倾骨盆再抬起，顶端夹臀 2 秒）', duration: '3 × 12 次', ...mwVideo('Bodyweight-glute-bridge') },
+          { name: '臀桥（先后倾骨盆再抬起，顶端夹臀 2 秒）', duration: '3 × 10 次', ...mwVideo('Bodyweight-glute-bridge') },
+          { name: '侧卧抬腿（练臀中肌，上腿稍往后，顶端停 2–3 秒）', duration: '2 × 10 次/侧' },
           { name: '死虫', duration: '3 × 8 次/侧', ...MOVES.deadBug },
           { name: '半跪髋屈肌拉伸（先夹后腿侧臀部）', duration: '2 × 30 秒/侧' },
           { name: '侧桥', duration: '2 × 20–30 秒/侧', ...MOVES.sidePlank },
         ].map(({ name, duration, videoSide, videoFront }) => ({ name, duration, videoSide, videoFront })),
       },
     ];
-    if (playDays.length === 0) {
-      cards.push({
-        type: 'steps',
-        id: 'shadow-footwork',
-        icon: '🏸',
-        title: '影子步法（不打球期间）',
-        minutes: 5,
-        intro: '最近不打球，用中等速度保持步法手感，重在分腿垫步和还原，不追求累。',
-        steps: [
-          { name: '前后步：网前上网 → 还原 → 后场后退 → 还原', duration: '4 × 20 秒，组间 40 秒' },
-          { name: '左右步：两侧接杀防守 → 还原', duration: '4 × 20 秒，组间 40 秒' },
-        ],
-      });
-    }
-    cards.push(steadyCard(35, '椭圆机，或跑步机坡度走'));
+    cards.push(steadyCard(30, '户外快走，或健身房椭圆机', ['手表开步行记录，看时间和心率', '累的话只走 15 分钟也行']));
     return cards;
   }
 

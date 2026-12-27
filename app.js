@@ -1,6 +1,6 @@
 import { generatePlan, formatDate, buildIntervalPhases } from './planner.js';
-import { PLAY_WARMUP, PLAY_COOLDOWN } from './program.js';
-import { DAY_TYPES, buildWeekSchedule, isTrainingType } from './schedule.js';
+import { PLAY_WARMUP, PLAY_COOLDOWN, buildSessionCards } from './program.js';
+import { DAY_TYPES, buildWeekSchedule, isTrainingType, isRequiredType } from './schedule.js';
 import { normalizeExerciseText } from './exercise-text.js';
 import { getVideoSlots, getPrimaryVideoSlot, hasVideoContent } from './video-presenter.js';
 import { SELF_TESTS, interpret, countDone, findPrevious, exportText } from './self-test.js';
@@ -40,14 +40,30 @@ function getPlayDays() {
   return Array.isArray(days) ? days : [];
 }
 
+function parseDate(text) {
+  const m = text?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+
 // 预览别的日子：?date=2026-12-14
 function today() {
-  const m = new URLSearchParams(location.search).get('date')?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+  return parseDate(new URLSearchParams(location.search).get('date')) || new Date();
+}
+
+/** 第 1 周的第一天；没设过返回 null */
+function getStartDate() {
+  return parseDate(loadData().settings?.startDate);
+}
+
+function saveStartDate(text) {
+  const d = loadData();
+  d.settings = d.settings || {};
+  d.settings.startDate = text;
+  saveData(d);
 }
 
 function refreshPlan() {
-  currentPlan = generatePlan(today(), { playDays: getPlayDays(), variant });
+  currentPlan = generatePlan(today(), { playDays: getPlayDays(), variant, startDate: getStartDate() });
 }
 
 // ── 主渲染 ───────────────────────────────────────────────
@@ -69,9 +85,31 @@ function renderWeekStrip() {
 
 function renderNavBar() {
   return `<div class="nav-bar">
-    <button class="self-test-link" id="btn-self-test">📏 自测</button>
-    <div class="settings-icon" id="btn-settings">⚙️</div>
+    <button class="self-test-link" id="btn-overview">📋 计划</button>
+    <button class="settings-icon" id="btn-self-test" aria-label="身体自测">📏</button>
+    <button class="settings-icon" id="btn-settings" aria-label="设置">⚙️</button>
   </div>`;
+}
+
+function nextMonday(date) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  return d;
+}
+
+function renderStartBox() {
+  const start = getStartDate();
+  if (start && start <= today()) return '';
+  if (start) return `<div class="start-box"><p>${formatDate(start)}开始第 1 周。日期可以在设置里改。</p></div>`;
+  const monday = nextMonday(today());
+  return `
+    <div class="start-box">
+      <p>计划还没开始，先按第 1 周的量显示。</p>
+      <div class="start-actions">
+        ${today().getDay() === 1 ? '' : `<button data-start="${dateKey(monday)}">${formatDate(monday)}开始</button>`}
+        <button data-start="${dateKey(today())}">今天开始</button>
+      </div>
+    </div>`;
 }
 
 function renderOffDay() {
@@ -91,9 +129,10 @@ function renderOffDay() {
   return `
     ${renderNavBar()}
     <div class="header" style="border:none">
-      <div class="date">${formatDate(currentPlan.date)} · ${currentPlan.phaseLabel}</div>
+      <div class="date">${formatDate(currentPlan.date)}</div>
       <div class="theme">${currentPlan.dayLabel}</div>
       ${renderWeekStrip()}
+      ${renderStartBox()}
     </div>
     <div class="rest-day">
       ${body}
@@ -103,7 +142,7 @@ function renderOffDay() {
 
 function dotLabel(card) {
   if (card.type === 'exercise') return card.slot[0] + card.slot.slice(-1);
-  return { warmup: '热', 'foam-roll': '轴', 'pelvic-core': '核', 'shadow-footwork': '步', 'rower-intervals': '间', zone2: '氧' }[card.id] || '•';
+  return { warmup: '热', 'foam-roll': '轴', 'pelvic-core': '核', 'shadow-footwork': '步', 'rower-intervals': '间', 'rower-easy': '划', zone2: '氧' }[card.id] || '•';
 }
 
 function renderTrainingDay() {
@@ -115,7 +154,7 @@ function renderTrainingDay() {
   return `
     ${renderNavBar()}
     <div class="header">
-      <div class="date">${formatDate(currentPlan.date)} &nbsp;🔥 ${getStreak()}天连续</div>
+      <div class="date">${formatDate(currentPlan.date)} &nbsp;🔥 ${getStreak()} 天</div>
       <div class="theme">${currentPlan.dayLabel} · ${currentPlan.theme}</div>
       <div class="meta-row">
         <span>${currentPlan.phaseLabel} · 约${currentPlan.estimatedTotalMinutes}分钟</span>
@@ -123,7 +162,7 @@ function renderTrainingDay() {
       </div>
       <div class="safety-note">发力时呼气，全程不憋气；单侧动作先做左边</div>
     </div>
-    <div class="week-wrap">${renderWeekStrip()}</div>
+    <div class="week-wrap">${renderWeekStrip()}${renderStartBox()}</div>
     <div class="cards-container">
       ${cards.map((card, idx) => renderCard(card, idx, cards.length)).join('')}
     </div>
@@ -341,6 +380,14 @@ function attachEvents() {
   bindVideoState();
   document.getElementById('btn-settings')?.addEventListener('click', renderSettings);
   document.getElementById('btn-self-test')?.addEventListener('click', renderSelfTest);
+  document.getElementById('btn-overview')?.addEventListener('click', renderOverview);
+  document.querySelectorAll('[data-start]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      saveStartDate(btn.dataset.start);
+      refreshPlan();
+      render();
+    });
+  });
 
   document.getElementById('btn-play-done')?.addEventListener('click', () => {
     markComplete(today());
@@ -683,6 +730,112 @@ async function copySelfTests() {
   setTimeout(() => { btn.textContent = '复制全部记录'; }, 2000);
 }
 
+// ── 计划总览（只浏览，不打卡） ─────────────────────────────
+const overview = { kind: 'A', week: 0, alt: 0 };
+const OVERVIEW_KINDS = [['A', 'A 日 下肢'], ['B', 'B 日 上肢'], ['recovery', '恢复日 在家']];
+
+function renderOverview() {
+  stopTimer();
+  stopInterval(false);
+  const { kind, week, alt } = overview;
+  const cards = buildSessionCards(kind, { weeksIn: week, variant: alt });
+  const schedule = buildWeekSchedule(getPlayDays());
+  const count = Object.values(schedule).filter(isRequiredType).length;
+  const optional = Object.values(schedule).includes('recovery');
+  const minutes = cards.reduce((sum, c) => sum + c.minutes, 0);
+  const moves = cards.reduce((n, c) => n + (c.type === 'exercise' ? (c.superset ? 2 : 1) : 0), 0);
+  const chip = (attr, value, label, on) => `<button ${attr}="${value}" aria-pressed="${on}">${label}</button>`;
+
+  document.getElementById('app').innerHTML = `
+    <div class="settings-page overview-page">
+      <button class="back-btn" id="btn-back">← 返回今天</button>
+      <h1>📋 计划总览</h1>
+      <p class="card-intro">每周 ${count} 次${optional ? '，体力好再加 1 次在家恢复' : ''}。这里只看内容，不会打卡。</p>
+      ${renderSchedulePreview(getPlayDays())}
+      <div class="self-test-options overview-tabs" role="group" aria-label="训练日">
+        ${OVERVIEW_KINDS.map(([k, label]) => chip('data-ov-kind', k, label, k === kind)).join('')}
+      </div>
+      ${kind === 'recovery' ? '' : `
+        <div class="self-test-options overview-tabs small" role="group" aria-label="第几周">
+          ${[0, 1, 2, 3].map(w => chip('data-ov-week', w, `第 ${w + 1} 周`, w === week)).join('')}
+        </div>`}
+      <div class="overview-summary">
+        <span>约 ${minutes} 分钟${moves ? ` · ${moves} 个力量动作` : ''}</span>
+        ${kind !== 'A' ? '' : `<button class="refresh-btn" id="btn-ov-alt">🔄 ${alt ? '看主动作' : '看替代动作'}</button>`}
+      </div>
+      ${cards.map(renderOverviewCard).join('')}
+    </div>`;
+
+  document.getElementById('btn-back').addEventListener('click', render);
+  const bind = (key, parse) => document.querySelectorAll(`[data-ov-${key}]`).forEach(btn => {
+    btn.addEventListener('click', () => {
+      overview[key] = parse(btn.getAttribute(`data-ov-${key}`));
+      renderOverview();
+    });
+  });
+  bind('kind', String);
+  bind('week', Number);
+  document.getElementById('btn-ov-alt')?.addEventListener('click', () => {
+    overview.alt = alt ? 0 : 1;
+    renderOverview();
+  });
+  // 展开时才加载视频，避免一次下载十几个
+  document.querySelectorAll('.overview-item').forEach((el, i) => {
+    el.addEventListener('toggle', () => {
+      const body = el.querySelector('.overview-body');
+      body.innerHTML = el.open ? renderOverviewBody(cards[i]) : '';
+      if (el.open) bindVideoState();
+    });
+  });
+}
+
+function overviewDose(card) {
+  if (card.type === 'exercise') return `${card.sets} 组 × ${card.reps}`;
+  if (card.type === 'interval') return `${card.rounds} 轮`;
+  return `${card.minutes} 分钟`;
+}
+
+function renderOverviewCard(card) {
+  const name = card.type === 'exercise' ? card.name : `${card.icon} ${card.title}`;
+  return `
+    <details class="overview-item">
+      <summary>
+        <div>
+          ${card.slot ? `<div class="role-chip">${card.slot}</div>` : ''}
+          <div class="step-name">${name}</div>
+          ${[card.cue, card.note].filter(Boolean).map(t => `<div class="reason-sub">${t}</div>`).join('')}
+          ${card.superset ? `<div class="reason-sub">组间穿插：${card.superset.name}</div>` : ''}
+        </div>
+        <div class="step-duration">${overviewDose(card)}</div>
+      </summary>
+      <div class="overview-body"></div>
+    </details>`;
+}
+
+function renderOverviewBody(card) {
+  const list = (title, items, cls = '') => items?.length
+    ? `<h3>${title}</h3><ul class="tips-list ${cls}">${items.map(t => `<li>${t}</li>`).join('')}</ul>` : '';
+  if (card.type === 'steps') {
+    return `${card.intro ? `<p class="card-intro">${card.intro}</p>` : ''}<div class="step-list">${card.steps.map(renderStepRow).join('')}</div>`;
+  }
+  const text = card.type === 'exercise' ? normalizeExerciseText(card) : card;
+  const videos = card.type === 'exercise'
+    ? (hasVideoContent(card)
+      ? `<div class="video-box">${getVideoSlots(card).map(s => renderVideoSlot(s, card.name)).join('')}</div>`
+      : '<p class="card-intro">这个动作还没有视频，先看文字要领。</p>')
+    : '';
+  const dose = card.type === 'interval'
+    ? `<p class="card-intro">每轮 ${card.workSec} 秒全力 + ${card.easySec} 秒轻划，前后各 ${card.warmupSec / 60} 分钟轻划。</p>` : '';
+  return `
+    ${videos}
+    ${card.videoNote ? `<p class="card-intro">${card.videoNote}</p>` : ''}
+    <p class="card-intro">${card.why}</p>
+    ${dose}
+    ${card.equipment || card.options ? `<p class="card-intro">器械：${card.equipment || card.options}</p>` : ''}
+    <div class="tips-section">${list('动作要领', text.tips)}${list('常见错误', text.mistakes, 'mistakes')}</div>
+    ${card.superset ? `<h3>组间穿插</h3><div class="step-list">${renderStepRow({ ...card.superset, duration: card.superset.reps })}</div>` : ''}`;
+}
+
 // ── 设置页 ───────────────────────────────────────────────
 function renderSettings() {
   stopTimer();
@@ -696,6 +849,15 @@ function renderSettings() {
     <div class="settings-page">
       <button class="back-btn" id="btn-back">← 返回训练</button>
       <h1>⚙️ 设置</h1>
+
+      <div class="settings-section">
+        <h2>计划开始日期</h2>
+        <div class="settings-row">
+          <label for="start-date">第 1 周第一天</label>
+          <input type="date" id="start-date" value="${data.settings?.startDate || ''}">
+        </div>
+        <div class="settings-hint">停练两周以上，把这里改成重新开始的日子，就从第 1 周练起。</div>
+      </div>
 
       <div class="settings-section">
         <h2>每周哪几天打球</h2>
@@ -726,7 +888,7 @@ function renderSettings() {
         <h2>关于</h2>
         <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:4px">
           <label style="font-weight:600">羽毛球专项体能训练</label>
-          <span style="font-size:13px;color:var(--text-secondary)">公寓健身房版 · A/B 日 + 恢复日 · 4 周一轮（第 4 周降载）</span>
+          <span style="font-size:13px;color:var(--text-secondary)">公寓健身房版 · 每周 4 练 + 1 次可选恢复 · 4 周一轮（第 4 周降载）</span>
         </div>
       </div>
     </div>`;
@@ -741,6 +903,7 @@ function renderSettings() {
     }
     render();
   });
+  document.getElementById('start-date').addEventListener('change', e => saveStartDate(e.target.value));
   document.querySelectorAll('[data-play-day]').forEach(box => {
     box.addEventListener('change', () => {
       const days = [...document.querySelectorAll('[data-play-day]')]
@@ -839,10 +1002,10 @@ function isCompleted(date) {
   return loadData().history?.[dateKey(date)]?.completed || false;
 }
 
-/** 连续打卡：按当前一周安排，跳过休息日，从最近一个该练的日子往回数 */
+/** 连续打卡：按当前一周安排，跳过休息日和可选的恢复日，从最近一个该练的日子往回数 */
 function getStreak() {
   const schedule = buildWeekSchedule(getPlayDays());
-  const due = d => isTrainingType(schedule[d.getDay()]);
+  const due = d => isRequiredType(schedule[d.getDay()]);
   let streak = 0;
   const d = new Date();
   if (!due(d) || !isCompleted(d)) d.setDate(d.getDate() - 1);

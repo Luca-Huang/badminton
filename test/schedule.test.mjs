@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildWeekSchedule, getCyclePhase, weeksSinceAnchor } from '../schedule.js';
+import { buildWeekSchedule, getCyclePhase, weeksSinceStart, isRequiredType } from '../schedule.js';
 
 const prev = d => (d + 6) % 7;
 const next = d => (d + 1) % 7;
 const daysOf = (s, kind) => Object.keys(s).map(Number).filter(d => s[d] === kind);
 
-test('no play days: A Mon/Thu, B Tue/Fri, rest Sun, recovery Wed/Sat', () => {
+test('no play days: A Mon/Thu, B Tue/Fri, rest Wed/Sun, optional recovery Sat', () => {
   const s = buildWeekSchedule([]);
-  assert.deepEqual(s, { 1: 'A', 2: 'B', 3: 'recovery', 4: 'A', 5: 'B', 6: 'recovery', 0: 'rest' });
+  assert.deepEqual(s, { 1: 'A', 2: 'B', 3: 'rest', 4: 'A', 5: 'B', 6: 'recovery', 0: 'rest' });
+  assert.equal(Object.values(s).filter(isRequiredType).length, 4);
 });
 
 test('play Wed + Sat matches the template in the plan doc', () => {
@@ -30,15 +31,18 @@ for (const playDays of [[], [3], [6], [0], [3, 6], [2, 5], [1, 4, 6], [0, 2, 4]]
     for (const kind of ['A', 'B']) {
       daysOf(s, kind).forEach(d => assert.notEqual(s[next(d)], kind, `${kind} on consecutive days`));
     }
-    // 至少一天完全休息
+    // 恢复日最多一天，且至少一天完全休息
+    assert.ok(daysOf(s, 'recovery').length <= 1);
     assert.ok(daysOf(s, 'rest').length >= 1);
   });
 }
 
-test('4-week cycle starts on 2026-12-14 and deloads in week 4', () => {
-  assert.equal(weeksSinceAnchor(new Date(2026, 11, 13)), 0);
-  assert.equal(getCyclePhase(new Date(2026, 11, 14)), 0);
-  assert.equal(getCyclePhase(new Date(2026, 11, 21)), 1);
-  assert.equal(getCyclePhase(new Date(2027, 0, 4)), 3);
-  assert.equal(getCyclePhase(new Date(2027, 0, 11)), 0);
+test('4-week cycle counts from the chosen start date', () => {
+  const start = new Date(2026, 11, 30); // 周三开始也按 7 天一周算
+  assert.equal(weeksSinceStart(new Date(2027, 0, 20), null), 0);
+  assert.equal(weeksSinceStart(new Date(2026, 11, 28), start), 0);
+  assert.equal(getCyclePhase(new Date(2027, 0, 5), start), 0);
+  assert.equal(getCyclePhase(new Date(2027, 0, 6), start), 1);
+  assert.equal(getCyclePhase(new Date(2027, 0, 20), start), 3);
+  assert.equal(getCyclePhase(new Date(2027, 0, 27), start), 0);
 });
