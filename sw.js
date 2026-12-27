@@ -1,8 +1,7 @@
 // Service Worker - 羽毛球体能训练 PWA
-const CACHE_NAME = 'badminton-v5';
+const CACHE_NAME = 'badminton-v6';
 const SHELL_FILES = [
   './',
-  './index.html',
   './style.css',
   './app.js',
   './exercise-text.js',
@@ -62,7 +61,7 @@ self.addEventListener('fetch', event => {
       }).catch(() => {
         // 离线时返回主页
         if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
+          return caches.match('./');
         }
       });
     })

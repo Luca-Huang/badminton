@@ -1,0 +1,15 @@
+name = "badminton"
+compatibility_date = "2026-12-27"
+
+# 部署时自动绑定域名并建好 DNS 记录。
+routes = [
+  { pattern = "badminton.lucabox.com", custom_domain = true }
+]
+
+# 仓库根目录同时给 GitHub Pages 用，所以不搬文件，部署前挑到 dist/。
+[build]
+command = "node scripts/build-site.mjs"
+
+# 只发布 dist/：README、docs、测试和脚本都不会上到这个域名。
+[assets]
+directory = "./dist"
